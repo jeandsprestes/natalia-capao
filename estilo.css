@@ -1,0 +1,145 @@
+/* Página da Natália · cores do Bela Oyá (logotipo, parede terracota, madeira e jardim).
+   Contraste medido (WCAG AA): tinta/cal 14,9 · vinho/cal 12,1 · creme/mata 9,4 · branco/terracota escura 6,0. */
+:root {
+  --cal: #FBF6EE;
+  --barro: #F1E4D3;
+  --tinta: #2E1D1A;
+  --apoio: #6A524C;
+  --vinho: #571E22;
+  --acao: #A3463A;          /* terracota escura: só o WhatsApp e o foco */
+  --acao-escura: #8C3A30;
+  --terracota: #C9675B;     /* só detalhe: não dá leitura com texto */
+  --mata: #37462C;
+  --folha: #7A916F;
+  --madeira: #684839;
+  --titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Noto Serif", serif;
+  --texto: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --raio: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--cal); color: var(--tinta); font: 400 1.0625rem/1.6 var(--texto); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: var(--titulo); color: var(--vinho); font-weight: 700; line-height: 1.15; margin: 0 0 12px; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7.5vw, 3.4rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.5rem, 5.5vw, 2.25rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 16px; }
+strong { font-weight: 700; }
+a { color: var(--acao); }
+:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; border-radius: 6px; }
+
+.aviso-previa { margin: 0; padding: 8px 20px; background: #F6E2A8; color: var(--tinta); font-size: .9rem; text-align: center; }
+
+/* ---------- abertura ---------- */
+.abertura { display: grid; gap: 24px; padding: 24px 20px 48px; max-width: 1120px; margin: 0 auto; }
+.marca { font-family: var(--titulo); font-size: 1.25rem; color: var(--vinho); font-weight: 700; margin-bottom: 24px; }
+.marca span { display: block; font-family: var(--texto); font-size: .95rem; font-weight: 400; color: var(--apoio); }
+.abertura__apoio { font-size: 1.125rem; max-width: 34em; }
+.abertura__foto { margin: 0; }
+.abertura__foto img { border-radius: var(--raio); aspect-ratio: 4 / 3; object-fit: cover; width: 100%;
+  box-shadow: 0 10px 30px rgba(87, 30, 34, .14); }
+.selo { margin-top: 16px; font-size: .95rem; color: var(--apoio); }
+.selo span { color: var(--terracota); }
+
+/* ---------- botões ---------- */
+.botao { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 14px;
+  background: var(--acao); color: #fff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+  transition: transform .1s ease, background-color .15s ease; }
+.botao:hover { background: var(--acao-escura); }
+.botao:active { transform: scale(.97); }
+.botao svg, .botao-fixo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+.botao-fixo { position: fixed; right: 16px; bottom: 16px; z-index: 10; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--acao); color: #fff; box-shadow: 0 6px 18px rgba(46, 29, 26, .28);
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.botao-fixo.visivel { opacity: 1; transform: none; pointer-events: auto; }
+.botao-fixo svg { width: 26px; height: 26px; }
+
+/* ---------- faixas ---------- */
+.faixa { padding: 72px 20px; max-width: 1120px; margin: 0 auto; }
+.faixa--barro, .faixa--mata { max-width: none; }
+.faixa--barro { background: var(--barro); }
+.faixa--barro > *, .faixa--mata > * { max-width: 1080px; margin-left: auto; margin-right: auto; }
+.faixa--mata { background: var(--mata); color: var(--cal); }
+.faixa--mata h2 { color: var(--cal); }
+.texto { max-width: 38em; }
+.subtitulo { font-size: 1.1rem; max-width: 40em; margin-bottom: 32px; }
+.foto { border-radius: var(--raio); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.dupla { display: grid; gap: 32px; align-items: center; }
+
+/* ---------- serviços ---------- */
+.cartoes { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 16px; }
+.cartao { background: var(--barro); border: 1px solid rgba(104, 72, 57, .15); border-radius: var(--raio); overflow: hidden; }
+.cartao img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.cartao h3, .cartao p { padding: 0 20px; }
+.cartao h3 { margin-top: 20px; display: flex; align-items: center; gap: 10px; }
+.cartao p { margin-bottom: 20px; }
+.num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--terracota);
+  color: var(--vinho); font-size: 1rem; flex: none; }
+.servicos { border-top: 1px solid rgba(104, 72, 57, .25); border-bottom: 1px solid rgba(104, 72, 57, .25); }
+.servicos summary { cursor: pointer; padding: 16px 0; font-weight: 700; color: var(--vinho); min-height: 44px; list-style: none;
+  display: flex; justify-content: space-between; align-items: center; }
+.servicos summary::-webkit-details-marker { display: none; }
+.servicos summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--terracota); transition: transform .2s ease; }
+.servicos[open] summary::after { transform: rotate(45deg); }
+.servicos ul { margin: 0 0 20px; padding-left: 20px; }
+.servicos li { margin-bottom: 8px; }
+.servicos li::marker { color: var(--terracota); }
+.nota-servicos { margin-top: 20px; color: var(--apoio); font-style: italic; }
+
+/* ---------- Bela Oyá ---------- */
+.notas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 0 0 32px; }
+.notas div { border: 1px solid rgba(251, 246, 238, .25); border-radius: var(--raio); padding: 16px; }
+.notas dt { font-family: var(--titulo); font-size: 2.75rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.notas dd { margin: 0; font-size: .95rem; }
+.foto--larga { margin-bottom: 32px; }
+.avaliacoes { display: grid; gap: 16px; margin-bottom: 32px; }
+.avaliacoes blockquote { margin: 0; padding: 20px; border-radius: var(--raio); background: rgba(251, 246, 238, .08);
+  border-left: 3px solid var(--terracota); }
+.avaliacoes p { font-family: var(--titulo); font-size: 1.15rem; font-style: italic; margin-bottom: 8px; }
+.avaliacoes footer { font-size: .9rem; }
+.galeria { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.galeria img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.fonte { font-size: .85rem; opacity: .85; margin: 0; }
+
+/* ---------- como funciona ---------- */
+.passos { list-style: none; counter-reset: passo; padding: 0; margin: 0; max-width: 40em; }
+.passos li { counter-increment: passo; position: relative; padding: 0 0 28px 56px; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--barro); border: 1.5px solid var(--terracota); color: var(--vinho);
+  font-family: var(--titulo); font-weight: 700; }
+.passos li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 40px; bottom: 4px; border-left: 1.5px dashed var(--madeira); opacity: .45; }
+
+/* ---------- quem sou e final ---------- */
+.idiomas { color: var(--apoio); }
+.final { text-align: center; }
+.final p { max-width: 32em; margin-left: auto; margin-right: auto; }
+.final .botao { margin: 8px 0 16px; }
+.numero { color: var(--apoio); font-size: .95rem; }
+.gratidao { font-family: var(--titulo); font-style: italic; color: var(--vinho); font-size: 1.15rem; margin-top: 8px; }
+.rodape { padding: 24px 20px 96px; text-align: center; font-size: .85rem; color: var(--apoio); border-top: 1px solid rgba(104, 72, 57, .15); }
+.rodape p { margin: 0; }
+
+/* ---------- entrada suave das seções ---------- */
+.js .revela { opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease; }
+.js .revela.vista { opacity: 1; transform: none; }
+
+/* ---------- telas largas ---------- */
+@media (min-width: 900px) {
+  .abertura { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding: 48px 32px 96px; }
+  .faixa { padding: 96px 32px; }
+  .dupla { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .cartoes { grid-template-columns: repeat(3, 1fr); }
+  .notas { grid-template-columns: repeat(4, 1fr); }
+  .avaliacoes { grid-template-columns: repeat(3, 1fr); }
+  .galeria { grid-template-columns: repeat(6, 1fr); }
+  .foto--larga { max-width: 900px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .js .revela { opacity: 1; transform: none; }
+}
